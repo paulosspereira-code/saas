@@ -1,0 +1,62 @@
+<div class="container-fluid py-5">
+  <div class="row">
+    <div class="col-12 col-md-8 col-lg-6 text-start">
+      <div class="bg-primary text-white text-start px-3 py-2">Cadastro de regra preventiva</div>
+      <div class="p-3 border bg-white">
+        <div class="py-1">
+          <form [formGroup]="form">
+            <div class="form-group mb-3">
+              <label>Raça:</label>
+              <select class="form-select" formControlName="breedId">
+                <option [value]="breed.id" *ngFor="let breed of breeds">{{ breed.name }}</option>
+              </select>
+              <div class="text-danger mt-1" *ngIf="submitted && f.breedId.errors?.required">
+                * Selecione a raça
+              </div>
+            </div>
+
+            <div class="form-group mb-3">
+              <label>Exame:</label>
+              <select class="form-select" formControlName="examinationId">
+                <option [value]="examination.id" *ngFor="let examination of examinations">{{ examination.name }}</option>
+              </select>
+            </div>
+
+            <div class="form-group mb-3">
+              <label>Doença:</label>
+              <select class="form-select" formControlName="diseaseId">
+                <option [value]="disease.id" *ngFor="let disease of diseases">{{ disease.name }}</option>
+              </select>
+              <div class="text-danger mt-1" *ngIf="submitted && f.diseaseId.errors?.required">
+                * Selecione a doença
+              </div>
+            </div>
+
+            <div class="form-group mb-3">
+              <label>Ação preventiva:</label>
+              <select class="form-select" formControlName="preventiveActionId">
+                <option [value]="preventiveAction.id" *ngFor="let preventiveAction of preventiveActions">{{ preventiveAction.description }}</option>
+              </select>
+              <div class="text-danger mt-1" *ngIf="submitted && form.errors?.examinationOrPreventiveActionRequired">
+                * Selecione um exame ou uma ação preventiva
+              </div>
+            </div>
+
+            <div class="form-group mb-3">
+              <label>Meses gatilho:</label>
+              <input type="number" class="form-control" formControlName="monthsTrigger" min="1" step="1">
+              <div class="text-danger mt-1" *ngIf="submitted && (f.monthsTrigger.errors?.required || f.monthsTrigger.errors?.min)">
+                * Informe um valor maior que zero para meses
+              </div>
+            </div>
+         </form>
+
+          <div class="mt-2 d-flex flex-wrap gap-2">
+            <button class="btn btn-primary d-inline-flex align-items-center" (click)="onSave()">Salvar</button>
+            <button type="button" class="btn btn-primary d-inline-flex align-items-center" (click)="onCancel()">Voltar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="container-fluid py-3">
+  <div class="row">
+    <div class="col-12 text-start">
+      <div class="bg-primary text-white text-start px-3 py-2">Cadastro de atendimento</div>
+      <div class="p-3 border bg-white">
+        <form [formGroup]="form">
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Exame</strong></label>
+              <select class="form-select" formControlName="examinationId">
+                <option value="">Selecione</option>
+                <option [value]="examination.examinationId" *ngFor="let examination of examinations">
+                  {{ examination.examinationName }}
+                </option>
+              </select>
+              <div class="text-danger mt-1" *ngIf="submitted && f.examinationId.errors?.required">
+                Informe o exame.
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Pet</strong></label>
+              <select class="form-select" formControlName="petId">
+                <option value="">Selecione</option>
+                <option [value]="pet.id" *ngFor="let pet of pets">
+                  {{ pet.name }}
+                </option>
+              </select>
+              <div class="text-danger mt-1" *ngIf="submitted && f.petId.errors?.required">
+                Informe o pet.
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Data do atendimento</strong></label>
+              <input type="date" class="form-control" formControlName="serviceDate">
+              <div class="text-danger mt-1" *ngIf="submitted && f.serviceDate.errors?.required">
+                Informe a data do atendimento.
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button type="button" class="btn btn-primary" (click)="onSave()">Salvar</button>
+          <button type="button" class="btn btn-primary" (click)="onCancel()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

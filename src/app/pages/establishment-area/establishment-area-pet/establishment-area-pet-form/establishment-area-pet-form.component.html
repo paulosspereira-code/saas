@@ -1,0 +1,117 @@
+<div class="container-fluid py-5">
+  <div class="row">
+    <div class="col-12 text-start">
+      <div class="bg-primary text-white text-start px-3 py-2">Cadastro de pet</div>
+      <div class="p-3 border bg-white">
+        <form [formGroup]="form">
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Raca</strong></label>
+              <select class="form-select" formControlName="breedId">
+                <option value="">Selecione</option>
+                <option [value]="breed.id" *ngFor="let breed of breeds">
+                  {{ breed.name }}
+                </option>
+              </select>
+              <div class="text-danger mt-1" *ngIf="submitted && f.breedId.errors?.required">
+                Informe a raca.
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Nome</strong></label>
+              <input type="text" class="form-control" formControlName="name" placeholder="Informe o nome">
+              <div class="text-danger mt-1" *ngIf="submitted && f.name.errors">
+                <div *ngIf="f.name.errors.required">Informe o nome.</div>
+                <div *ngIf="f.name.errors.maxlength">Nome invalido.</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Nome do Tutor</strong></label>
+              <input type="text" class="form-control" formControlName="guardian" placeholder="Informe o tutor">
+              <div class="text-danger mt-1" *ngIf="submitted && f.guardian.errors">
+                <div *ngIf="f.guardian.errors.required">Informe o tutor.</div>
+                <div *ngIf="f.guardian.errors.maxlength">Tutor invalido.</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>WhatsApp</strong></label>
+              <input type="text" mask="(00) 00000-0000" class="form-control" formControlName="guardianWhatsApp"
+                placeholder="Informe o WhatsApp">
+              <div class="text-danger mt-1" *ngIf="submitted && f.guardianWhatsApp.errors">
+                <div *ngIf="f.guardianWhatsApp.errors.required">Informe o e-mail.</div>
+                <div *ngIf="f.guardianWhatsApp.errors.maxlength">E-mail invalido.</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Sexo</strong></label>
+              <select class="form-select" formControlName="sex">
+                <option value="">Selecione</option>
+                <option [value]="sex.value" *ngFor="let sex of sexOptions">
+                  {{ sex.label }}
+                </option>
+              </select>
+              <div class="text-danger mt-1" *ngIf="submitted && f.sex.errors?.required">
+                Informe o sexo.
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Peso</strong></label>
+              <input type="text" maxlength="18" currencyMask
+                [options]="{ prefix: '', thousands: '.', decimal: ',', precision: 2, allowNegative: false }"
+                class="form-control" formControlName="weight">
+              <div class="text-danger mt-1" *ngIf="submitted && (f.weight.errors?.required || f.weight.errors?.min)">
+                Informe um peso valido.
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Email do tutor</strong></label>
+              <input type="email" class="form-control" formControlName="guardianEmail" placeholder="Informe o email">
+              <div class="text-danger mt-1" *ngIf="submitted && f.guardianEmail.errors">
+                <div *ngIf="f.guardianEmail.errors.required">Informe o email.</div>
+                <div *ngIf="f.guardianEmail.errors.email">Email invalido.</div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Telefone</strong></label>
+              <input type="text" mask="(00) 00000-0000" class="form-control" formControlName="guardianPhone"
+                placeholder="Informe o telefone">
+              <div class="text-danger mt-1" *ngIf="submitted && f.guardianPhone.errors?.required">
+                Informe o telefone.
+              </div>
+            </div>
+
+            <div class="form-group col-12 col-md-4 py-2">
+              <label><strong>Data de nascimento:</strong></label>
+              <div class="input-group">
+                <input class="form-control" placeholder="dd/mm/yyyy" name="duoDate" ngbDatepicker
+                  #duoDate="ngbDatepicker" formControlName="duoDate" maxlength="10" (keyup)="dateMask($event)">
+                <button class="btn btn-primary" (click)="duoDate.toggle()" type="button">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-calendar ms-1" viewBox="0 0 16 16">
+                    <path
+                      d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z" />
+                  </svg>
+                </button>
+              </div>
+              <div *ngIf="submitted && f.duoDate.errors">
+                <p *ngIf="f.duoDate.errors.required" class="text-danger small">* Informe a data de nascimento</p>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button type="button" class="btn btn-primary" (click)="onSave()">Salvar</button>
+          <button type="button" class="btn btn-primary" (click)="onCancel()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

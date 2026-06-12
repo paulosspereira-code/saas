@@ -1,0 +1,40 @@
+<div class="container-fluid py-3">
+  <div class="row">
+    <div class="col-12 text-start">
+      <div class="bg-primary text-white text-start px-3 py-2">Cadastro de exame por empresa</div>
+      <div class="p-3 border bg-white">
+        <form [formGroup]="form">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label"><strong>Exame</strong></label>
+              <select class="form-select" formControlName="examinationId">
+                <option value="">Selecione</option>
+                <option [value]="examination.id" *ngFor="let examination of examinations">
+                  {{ examination.name }}
+                </option>
+              </select>
+              <div class="text-danger mt-1" *ngIf="submitted && f.examinationId.errors?.required">
+                Informe o exame.
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label class="form-label"><strong>Valor</strong></label>
+              <input type="text"  currencyMask
+              [options]="{ prefix: 'R$ ', thousands: '.', decimal: ',', precision: 2, allowNegative: false }"
+              class="form-control" formControlName="examinationValue">
+              <div class="text-danger mt-1" *ngIf="submitted && (f.examinationValue.errors?.required || f.examinationValue.errors?.min)">
+                Informe um valor válido.
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button type="button" class="btn btn-primary" (click)="onSave()">Salvar</button>
+          <button type="button" class="btn btn-primary" (click)="onCancel()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

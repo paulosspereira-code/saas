@@ -1,0 +1,70 @@
+<div class="container mb-5 py-5 border-bottom">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="row g-3 align-items-end">
+      <div class="col-md-5 ps-0">
+        <div class="col-md-5">
+          <h6 for="breedId" class="form-label">Selecione a raca do seu pet</h6>
+        </div>
+        <select id="breedId" class="form-select" formControlName="breedId" [disabled]="isLoadingBreeds || isSearching">
+          <option [ngValue]="null">Selecione uma raca</option>
+          <option [ngValue]="breed.id" *ngFor="let breed of breeds">
+            {{ breed.name }}
+          </option>
+        </select>
+        <small class="text-danger" *ngIf="submitted && breedControl.invalid">
+          Selecione uma raca valida.
+        </small>
+      </div>
+      <div class="col-md-3">
+        <div class="col-md-4">
+          <h6 for="petAge" class="form-label">Idade do pet</h6>
+        </div>
+        <input id="petAge" type="text" class="form-control" inputmode="numeric" maxlength="2" placeholder="Ex: 5"
+          formControlName="petAge" (input)="onPetAgeInput($event)" [disabled]="isSearching">
+        <small class="text-danger" *ngIf="submitted && ageControl.invalid">
+          Informe apenas numeros de 0 a 30 anos.
+        </small>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button class="btn btn-primary" type="submit" [disabled]="isLoadingBreeds || isSearching">
+          {{ isSearching ? 'Buscando insights...' : 'Buscar prevenções' }}
+        </button>
+      </div>
+
+    </div>
+
+
+  </form>
+
+  <div class="row mt-4" *ngIf="errorMessage">
+    <div class="col-12">
+      <div class="alert alert-danger mb-0">{{ errorMessage }}</div>
+    </div>
+  </div>
+  <div class="row mt-3" *ngIf="!isSearching && insights.length > 0">
+    <div class="col-md-3 ps-0">
+      <h6 class="form-label mb-0">Ações preventivas encontradas</h6>
+    </div>
+  </div>
+  <div class="row mt-2" *ngIf="!isSearching && insights.length > 0">
+    <div class="col-md-6 mb-3" *ngFor="let insight of insights">
+      <div class="card h-100">
+        <div class="card-body">
+          <!-- <small class="d-block"><strong>Nome da doença:</strong> {{ insight.diseaseName }}</small>
+          <small class="d-block"><strong>Descrição da doença:</strong> {{ insight.description }}</small>
+          <small class="d-block"><strong>Exame:</strong> {{ insight.examinationName }}</small>
+          <small class="d-block"><strong>Frequência do Exame:</strong> {{ insight.frequency }}</small>
+          <small class="d-block"><strong>Acao preventiva:</strong> {{ insight.preventiveActionName }}</small>
+          <small class="d-block"><strong>Raca:</strong> {{ insight.breedName }}</small>
+          <small class="d-block"><strong>Idade de gatilho:</strong> {{ formatAge(insight.monthsTrigger) }}</small> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4" *ngIf="submitted && !isSearching && !errorMessage && insights.length === 0 && form.valid">
+    <div class="col-12">
+      <div class="alert alert-info mb-0">Nenhum insight foi encontrado para os filtros informados.</div>
+    </div>
+  </div>
+</div>
